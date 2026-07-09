@@ -6,7 +6,6 @@ import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
 import Toast from '../components/Toast';
 import { useToast } from '../hooks/useToast';
-import LoadingSkeleton from '../components/LoadingSkeleton';
 import { getResumes, uploadResume, deleteResume } from '../api';
 
 const ResumeManager = () => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, ExternalLink, Trash2, TrendingUp } from 'lucide-react';
+import { FileText, ExternalLink, Trash2 } from 'lucide-react';
 
 const ResumeCard = ({ resume, onDelete, onView }) => {
   const successRate = parseFloat(resume.success_rate) || 0;

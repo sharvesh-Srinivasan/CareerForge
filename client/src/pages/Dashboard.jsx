@@ -7,7 +7,6 @@ import {
 import Sidebar from '../components/Sidebar';
 import StatusBadge from '../components/StatusBadge';
 import ApplicationFunnel from '../components/ApplicationFunnel';
-import LoadingSkeleton from '../components/LoadingSkeleton';
 import { getApplicationStats, getApplications, getReminders, getActivityLog } from '../api';
 
 const StatCard = ({ label, value, icon: Icon, iconBg, iconColor, loading }) => (

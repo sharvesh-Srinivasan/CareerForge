@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
-import { Zap } from 'lucide-react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { login as loginApi, googleLogin as googleLoginApi } from '../api';
 import { useAuth } from '../hooks/useAuth';
+import Logo from '../components/Logo';
 
 const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [apiError, setApiError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
 
   const { register, handleSubmit, formState: { errors } } = useForm();
 
@@ -21,7 +22,7 @@ const Login = () => {
     try {
       const res = await loginApi(data);
       if (res.data.success) {
-        login(res.data.data.token, res.data.data.user);
+        login(res.data.data.token, res.data.data.user, rememberMe);
         navigate('/dashboard');
       }
     } catch (err) {
@@ -38,7 +39,7 @@ const Login = () => {
       try {
         const res = await googleLoginApi({ token: tokenResponse.credential || tokenResponse.access_token });
         if (res.data.success) {
-          login(res.data.data.token, res.data.data.user);
+          login(res.data.data.token, res.data.data.user, rememberMe);
           navigate('/dashboard');
         }
       } catch (err) {
@@ -56,7 +57,7 @@ const Login = () => {
     <div className="min-h-screen bg-white font-sans text-gray-900">
       <header className="px-6 py-5 flex items-center">
         <Link to="/" className="flex items-center gap-2 text-black hover:opacity-80 transition-opacity">
-          <Zap size={22} className="fill-black" />
+          <Logo size={28} />
           <span className="font-bold text-xl tracking-tight">CareerForge</span>
         </Link>
       </header>
@@ -100,6 +101,20 @@ const Login = () => {
               {...register('password', { required: 'Password is required' })}
             />
             {errors.password && <p className="text-sm text-red-600 mt-1">{errors.password.message}</p>}
+          </div>
+
+          <div className="flex items-center">
+            <input
+              id="remember-me"
+              name="remember-me"
+              type="checkbox"
+              className="h-4 w-4 text-black focus:ring-black border-gray-300 rounded cursor-pointer"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+            />
+            <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900 cursor-pointer">
+              Keep me signed in
+            </label>
           </div>
 
           {apiError && (

@@ -10,7 +10,7 @@ const api = axios.create({
 // ─── Request Interceptor ──────────────────────────────────────────────────────
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('cf_token');
+    const token = localStorage.getItem('cf_token') || sessionStorage.getItem('cf_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -23,9 +23,11 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401 && !error.config.url.includes('/auth/login')) {
+    if (error.response && error.response.status === 401 && !error.config.url.includes('/auth/login')) {
       localStorage.removeItem('cf_token');
       localStorage.removeItem('cf_user');
+      sessionStorage.removeItem('cf_token');
+      sessionStorage.removeItem('cf_user');
       window.location.href = '/login';
     }
     return Promise.reject(error);

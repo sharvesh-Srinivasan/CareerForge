@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import {
-  Plus, Search, Eye, Pencil, Trash2, X, ChevronDown, ExternalLink,
+  Plus, Search, Eye, Pencil, Trash2, X,
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import StatusBadge from '../components/StatusBadge';

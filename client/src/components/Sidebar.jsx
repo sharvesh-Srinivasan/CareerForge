@@ -8,9 +8,9 @@ import {
   BarChart2,
   Settings,
   LogOut,
-  Zap,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import Logo from './Logo';
 
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -38,9 +38,7 @@ const Sidebar = () => {
     <aside className="fixed left-0 top-0 h-screen w-60 bg-white border-r border-border flex flex-col z-30">
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-5 py-5 border-b border-border">
-        <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
-          <Zap className="w-4.5 h-4.5 text-white" size={18} />
-        </div>
+        <Logo size={32} />
         <span className="text-text-main font-semibold text-lg tracking-tight">CareerForge</span>
       </div>
 

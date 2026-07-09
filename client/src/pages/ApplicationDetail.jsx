@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import {
-  ArrowLeft, Pencil, Trash2, ExternalLink, Calendar, MapPin,
-  DollarSign, Link as LinkIcon, User, FileText, Plus, X, Save,
+  ArrowLeft, Pencil, Trash2, Calendar, MapPin,
+  DollarSign, Link as LinkIcon, User, FileText, Plus, Save, ExternalLink
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import StatusBadge from '../components/StatusBadge';
@@ -14,7 +14,7 @@ import Toast from '../components/Toast';
 import { useToast } from '../hooks/useToast';
 import {
   getApplication, updateApplication, deleteApplication,
-  addRound, updateRound, deleteRound,
+  addRound,
 } from '../api';
 
 const STATUSES = [

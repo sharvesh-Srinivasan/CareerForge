@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { User, Bell, Lock, AlertTriangle, Save, Check } from 'lucide-react';
+import { User, Bell, Lock, AlertTriangle, Save } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
 import Toast from '../components/Toast';

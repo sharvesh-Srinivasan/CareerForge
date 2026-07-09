@@ -24,10 +24,9 @@ const Reminders = () => {
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [creating, setCreating] = useState(false);
 
-  const { register, handleSubmit, reset, watch, formState: { errors } } = useForm({
+  const { register, handleSubmit, reset, formState: { errors } } = useForm({
     defaultValues: { send_email: true, send_whatsapp: false },
   });
-  const sendWhatsapp = watch('send_whatsapp');
 
   const fetchReminders = async () => {
     try {

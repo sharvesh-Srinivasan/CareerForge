@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
-import { Zap, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { register as registerApi, googleLogin as googleLoginApi } from '../api';
 import { useAuth } from '../hooks/useAuth';
+import Logo from '../components/Logo';
 
 const YEARS = Array.from({ length: 8 }, (_, i) => new Date().getFullYear() + i - 1);
 
@@ -28,7 +29,7 @@ const Register = () => {
           name: data.name || 'Test Student',
           email: 'test@careerforge.com',
           college: data.college || 'Demo University',
-        });
+        }, true);
         navigate('/dashboard');
       }, 500);
       return;
@@ -44,7 +45,7 @@ const Register = () => {
 
       const res = await registerApi(payload);
       if (res.data.success) {
-        login(res.data.data.token, res.data.data.user);
+        login(res.data.data.token, res.data.data.user, true);
         navigate('/dashboard');
       }
     } catch (err) {
@@ -61,7 +62,7 @@ const Register = () => {
       try {
         const res = await googleLoginApi({ token: tokenResponse.credential || tokenResponse.access_token });
         if (res.data.success) {
-          login(res.data.data.token, res.data.data.user);
+          login(res.data.data.token, res.data.data.user, true);
           navigate('/dashboard');
         }
       } catch (err) {
@@ -79,7 +80,7 @@ const Register = () => {
     <div className="min-h-screen bg-white font-sans text-gray-900 overflow-y-auto">
       <header className="px-6 py-5 flex items-center border-b border-gray-200">
         <Link to="/" className="flex items-center gap-2 text-black hover:opacity-80 transition-opacity">
-          <Zap size={22} className="fill-black" />
+          <Logo size={28} />
           <span className="font-bold text-xl tracking-tight">CareerForge</span>
         </Link>
       </header>
