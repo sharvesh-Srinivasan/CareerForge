@@ -14,10 +14,16 @@ async function extractViaBackend(content, title, url, token) {
     body: JSON.stringify({ content, title, url }),
   });
 
-  const data = await response.json();
+  let data;
+  const text = await response.text();
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch (e) {
+    throw new Error(`Server error (${response.status}): The backend returned an invalid response.`);
+  }
 
-  if (!data.success) {
-    throw new Error(data.message || 'Failed to extract details via AI');
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || `Server error: ${response.status} ${response.statusText}`);
   }
 
   return data.data;
@@ -45,10 +51,16 @@ async function saveApplication(applicationData, token) {
     }),
   });
 
-  const appData = await appResponse.json();
+  let appData;
+  const text = await appResponse.text();
+  try {
+    appData = text ? JSON.parse(text) : {};
+  } catch (e) {
+    throw new Error(`Server error (${appResponse.status}): The backend returned an invalid response.`);
+  }
 
-  if (!appData.success) {
-    throw new Error(appData.message || 'Failed to save application');
+  if (!appResponse.ok || !appData.success) {
+    throw new Error(appData.message || `Server error: ${appResponse.status} ${appResponse.statusText}`);
   }
 
   let reminderCreated = false;
